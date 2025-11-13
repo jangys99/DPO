@@ -104,7 +104,7 @@ if __name__ == "__main__":
     
     BASE_MODEL = 'google/gemma-1.1-2b-it'
 
-    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, device_map='auto', quantization_config=bnb_config)
+    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, quantization_config=bnb_config).to('cuda')
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = 'right'
